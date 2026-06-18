@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaderno Digital - Nelson Pineda </title>
+  
+    <!-- CDNs: Editor, PDF y Slider -->
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+
+    <div class="cuaderno-container">
+        <h2>Nelson´s Notebook</h2>
+        <span class="subtitulo-software">Sección 1-2 Desarrollo de Software</span>
+
+        <div class="controles">
+            <input type="text" id="titulo" placeholder="Lesson Title (e.g. Present Perfect)">
+            <div class="button-container">
+                <button onclick="guardarNota()" class="btn-guardar">Save Lesson</button>
+                <button onclick="cargarNota()" class="btn-cargar">Load Lesson</button>
+                <button onclick="generarPDF()" class="btn-pdf">Export PDF</button>
+                <button onclick="abrirlibro()" class="btn-libro">Open Book</button>
+                <button><a href="cuestionario/index.html" class="boton-enlace">Evaluación</a></button>
+            </div>
+        </div>
+
+        <div class="editor-wrapper">
+            <textarea id="editor"></textarea>
+        </div>
+
+        <!-- Sección del Libro Animado -->
+        <div class="seccion-libro" id="seccion-libro" style="display: none;">
+            <h3>📖 Vista de Libro Interactiva</h3>
+            <div class="swiper">
+                <div class="swiper-wrapper" id="contenedor-slides"></div>
+                <!-- Navegación del libro -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <div class="cerrar-container">
+                <button onclick="cerrarLibro()" class="btn-cerrar">Cerrar Libro</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        CKEDITOR.replace('editor');
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
